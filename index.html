@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Iced Brew Coffee</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="loginPage">
+<div class="box">
+<button class="closeBtn" onclick="closeLogin()">X</button>
+<h3>Owner Login</h3>
+
+<input id="user" placeholder="Username">
+<input id="pass" type="password" placeholder="Password">
+
+<button onclick="login()">Login</button>
+</div>
+</div>
+
+<!-- ADMIN -->
+<div id="adminPanel">
+<div class="box">
+<button class="closeBtn" onclick="closeAdmin()">X</button>
+
+<h3>Orders Dashboard</h3>
+<div id="stats"></div>
+
+<input id="search" placeholder="Search..." oninput="renderOrders()">
+
+<select id="filter" onchange="renderOrders()">
+<option value="all">All</option>
+<option value="Pending">Pending</option>
+<option value="Paid">Paid</option>
+<option value="Delivered">Delivered</option>
+<option value="Unpaid">Unpaid</option>
+</select>
+
+<br><br>
+<ul id="orders"></ul>
+</div>
+</div>
+
+<header>
+<button onclick="openLogin()">Owner Login 🧋</button>
+
+<img src="Logo.png" class="logo" onerror="this.style.display='none'">
+
+<h1>Iced Brew Coffee</h1>
+</header>
+
+<div class="hero">
+<h2>Choose Your Drink</h2>
+</div>
+
+<section>
+<div class="menu-wrapper">
+<div class="menu" id="menu"></div>
+</div>
+</section>
+
+<div class="cart">
+<h3>Cart</h3>
+<ul id="cart"></ul>
+
+<p>Total: ₱<span id="total">0</span></p>
+
+<h4>Customer Info</h4>
+<input id="custName" placeholder="Name">
+<input id="custPhone" placeholder="Phone">
+<input id="custAddress" placeholder="Address">
+<h4>Pay with GCash</h4>
+<p>Scan the QR code below to pay:</p>
+
+<img src="gcash-qr.jpg" alt="GCash QR Code" class="qr-code">
+
+<p><i>After payment, click Checkout to confirm your order.</i></p>
+<label>
+<input type="checkbox" id="paidCheck"> I already paid via GCash
+</label>
+
+<br><br>
+
+<button onclick="checkout()">Checkout</button>
+<button onclick="clearCart()">Clear</button>
+<button onclick="checkout()">I Paid via GCash</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
